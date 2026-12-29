@@ -7,7 +7,7 @@
 - **Capstone_Project #14:** **RoutePulse — Online Bus Ticket Reservation System**
 
 ## Live Demo
-**[Open RoutePulse Website](https://lokeshbabumacharla.github.io/WTN_JavaFS_2300030884/Capstone_Project/frontend/)**
+**[Open RoutePulse Website](https://lokeshbabumacharla.github.io/WTN_JavaFS_2300030884/live-demo/)**
 
 ## Repository Structure (Mandatory 2-Folder Rule)
 
