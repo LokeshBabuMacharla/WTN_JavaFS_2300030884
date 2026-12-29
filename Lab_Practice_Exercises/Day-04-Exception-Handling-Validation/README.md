@@ -1,4 +1,4 @@
-# Day 04 — Custom Exceptions, `@ControllerAdvice` & `@Valid`
+﻿# Day 04 — Custom Exceptions, `@ControllerAdvice` & `@Valid`
 
 - **Student:** Macharla Lokesh Babu (`2300030884`) | **Batch:** Batch 1
 - **Faculty:** S Sandeepkumar | **Module:** Backend — Defensive API Design
@@ -21,4 +21,4 @@ Replace default Spring Whitelabel stack traces with clean, structured JSON error
 
 ## 4. Key Viva Points
 - Centralizing error handling avoids duplicating `try/catch` blocks inside every controller method.
-- The exact same pattern is implemented across all **7 microservices** in `Capstone Project/backend/`.
+- The exact same pattern is implemented across all **3 microservices** in `Capstone Project/backend/`.

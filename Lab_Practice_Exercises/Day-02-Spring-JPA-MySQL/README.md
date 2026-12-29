@@ -1,4 +1,4 @@
-# Day 02 — Spring Data JPA + MySQL (`studentdb`)
+﻿# Day 02 — Spring Data JPA + MySQL (`studentdb`)
 
 - **Student:** Macharla Lokesh Babu (`2300030884`) | **Batch:** Batch 1
 - **Faculty:** S Sandeepkumar | **Module:** Backend — Persistence Layer

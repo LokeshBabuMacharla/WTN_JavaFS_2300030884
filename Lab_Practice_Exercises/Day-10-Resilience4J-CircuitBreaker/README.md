@@ -1,4 +1,4 @@
-# Day 10 — Fault Tolerance with Resilience4J Circuit Breaker
+﻿# Day 10 — Fault Tolerance with Resilience4J Circuit Breaker
 
 - **Student:** Macharla Lokesh Babu (`2300030884`) | **Batch:** Batch 1
 - **Faculty:** S Sandeepkumar | **Module:** Distributed Resilience

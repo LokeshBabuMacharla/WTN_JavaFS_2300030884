@@ -1,4 +1,4 @@
-# Student Management System (Backend Microservices + React.js)
+﻿# Student Management System (Backend Microservices + React.js)
 
 **Student:** Macharla Lokesh Babu (`2300030884`) · KL University WTN Hands-On Mini-Project
 

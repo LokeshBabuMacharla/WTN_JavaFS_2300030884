@@ -1,4 +1,4 @@
-# Day 01 — Spring Boot REST CRUD API (Student)
+﻿# Day 01 — Spring Boot REST CRUD API (Student)
 
 - **Student:** Macharla Lokesh Babu (`2300030884`) | **Batch:** Batch 1
 - **Faculty:** S Sandeepkumar | **Module:** Backend — Spring Boot REST Fundamentals

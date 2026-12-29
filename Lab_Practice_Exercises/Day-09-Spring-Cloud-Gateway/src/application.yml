@@ -1,8 +1,8 @@
-server:
-  port: 8090
+﻿server:
+  port: 8095
 spring:
   application:
-    name: lab-api-gateway
+    name: api-gateway
   cloud:
     gateway:
       routes:
@@ -14,3 +14,7 @@ spring:
           uri: lb://course-service
           predicates:
             - Path=/api/courses/**
+        - id: marks-service
+          uri: lb://marks-service
+          predicates:
+            - Path=/api/marks/**

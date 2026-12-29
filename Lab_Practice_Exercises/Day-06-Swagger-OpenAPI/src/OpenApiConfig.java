@@ -1,15 +1,16 @@
-package com.klu.lab.day06;
+﻿package com.sms.lab.day06;
 
 import io.swagger.v3.oas.models.OpenAPI;
 import io.swagger.v3.oas.models.info.Info;
-import org.springframework.context.annotation.*;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
 
 @Configuration
 public class OpenApiConfig {
     @Bean
     public OpenAPI customOpenAPI() {
         return new OpenAPI().info(new Info()
-            .title("WTN Lab & RoutePulse API")
+            .title("Student Management Microservices API")
             .version("1.0")
             .description("OpenAPI 3 specification generated with springdoc-openapi"));
     }

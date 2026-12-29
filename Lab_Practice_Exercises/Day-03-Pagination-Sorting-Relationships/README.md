@@ -1,4 +1,4 @@
-# Day 03 — Pagination, Sorting & Entity Relationships
+﻿# Day 03 — Pagination, Sorting & Entity Relationships
 
 - **Student:** Macharla Lokesh Babu (`2300030884`) | **Batch:** Batch 1
 - **Faculty:** S Sandeepkumar | **Module:** Backend — Advanced Spring Data JPA
@@ -24,4 +24,4 @@ Implement server-side pagination and dynamic sorting on `Student` queries using 
 
 ## 4. Key Viva Points
 - Pagination avoids loading thousands of rows into memory at once, improving latency and reducing DB load.
-- Entity relationships used in RoutePulse: `@ManyToOne` (`Bus` → `Operator`, `Schedule` → `Route`).
+- Entity relationships used in Student Management: `@ManyToOne` (`Course` → `Operator`, `Schedule` → `Route`).

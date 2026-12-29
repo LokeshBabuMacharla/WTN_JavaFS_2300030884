@@ -1,10 +1,10 @@
-# Day 07 — Monolith to 3 Microservices (Ports `8081`, `8082`, `8083`)
+﻿# Day 07 — Monolith to 3 Microservices (Ports `8101`, `8102`, `8103`)
 
 - **Student:** Macharla Lokesh Babu (`2300030884`) | **Batch:** Batch 1
 - **Faculty:** S Sandeepkumar | **Module:** Microservices Architecture
 
 ## 1. Objective
-Decompose a single monolithic application into independently deployable Spring Boot microservices running on separate ports (`8081` Student, `8082` Course, `8083` Enrollment).
+Decompose a single monolithic application into independently deployable Spring Boot microservices running on separate ports (`8101` Student, `8102` Course, `8103` Enrollment).
 
 ## 2. Source Code Summary (`src/CourseController.java`)
 - Exposes **`GET /api/courses`** returning structured JSON objects (`id`, `title`, `credits`).
@@ -19,4 +19,4 @@ Decompose a single monolithic application into independently deployable Spring B
 ```
 
 ## 4. Key Viva Points
-- Independent scaling: in RoutePulse, `route-service` (heavy search reads) can scale independently from `payment-service`.
+- Independent scaling: in Student Management, `course-service` (heavy search reads) can scale independently from `marks-service`.
