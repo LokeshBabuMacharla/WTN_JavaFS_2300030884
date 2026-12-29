@@ -1,0 +1,325 @@
+{
+  "info": {
+    "name": "RoutePulse Bus Ticket Reservation \u2014 Complete API Collection",
+    "_postman_id": "routepulse-wtn-2300030884",
+    "description": "Tests all 7 microservices via Spring Cloud API Gateway (http://localhost:8090).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8090"
+    },
+    {
+      "key": "jwtToken",
+      "value": ""
+    },
+    {
+      "key": "userId",
+      "value": "1"
+    },
+    {
+      "key": "pnr",
+      "value": "RP482910"
+    },
+    {
+      "key": "txnId",
+      "value": "TXN-RP9012AB"
+    }
+  ],
+  "item": [
+    {
+      "name": "01. Auth Service (8081)",
+      "item": [
+        {
+          "name": "Auth Health Check",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/auth/health"
+          }
+        },
+        {
+          "name": "Register Passenger",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 201 or 400 if exists', () => pm.expect(pm.response.code).to.be.oneOf([200,201,400]));",
+                  "if (pm.response.code === 201) { const j = pm.response.json(); pm.collectionVariables.set('jwtToken', j.token); pm.collectionVariables.set('userId', j.userId); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/auth/register",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"Macharla Lokesh Babu\",\n  \"email\": \"lokesh.test@kluniversity.in\",\n  \"password\": \"Password@123\",\n  \"phone\": \"9876543210\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Login (Capture JWT)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Login 200 OK', () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test('Has Bearer JWT token', () => pm.expect(j.token).to.be.a('string'));",
+                  "pm.collectionVariables.set('jwtToken', j.token);",
+                  "pm.collectionVariables.set('userId', j.userId);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"lokesh.test@kluniversity.in\",\n  \"password\": \"Password@123\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Get Current User (/me)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwtToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/auth/me"
+          }
+        }
+      ]
+    },
+    {
+      "name": "02. Passenger Service (8082)",
+      "item": [
+        {
+          "name": "List Passengers",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/passengers"
+          }
+        },
+        {
+          "name": "Get Passenger Profile",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/passengers/{{userId}}"
+          }
+        },
+        {
+          "name": "Top Up Wallet",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/passengers/{{userId}}/wallet/topup",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"amount\": 500.0\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "03. Bus Service (8083)",
+      "item": [
+        {
+          "name": "List Buses (Paginated)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/buses?page=0&size=10&sortBy=id"
+          }
+        },
+        {
+          "name": "List Electric Buses",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/buses/electric"
+          }
+        },
+        {
+          "name": "List Operators",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/operators"
+          }
+        }
+      ]
+    },
+    {
+      "name": "04. Route Service (8084)",
+      "item": [
+        {
+          "name": "List All Routes",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/routes"
+          }
+        },
+        {
+          "name": "Search Vijayawada to Hyderabad",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Search 200 OK', () => pm.response.to.have.status(200));",
+                  "pm.test('Found schedules', () => pm.expect(pm.response.json().count).to.be.above(0));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/routes/search?from=Vijayawada&to=Hyderabad&date=2026-12-29"
+          }
+        }
+      ]
+    },
+    {
+      "name": "05. Booking Service (8085)",
+      "item": [
+        {
+          "name": "Create Booking (Generates PNR + Kafka Event)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Booking 201 Created', () => pm.response.to.have.status(201));",
+                  "const j = pm.response.json();",
+                  "pm.collectionVariables.set('pnr', j.pnr);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwtToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/bookings",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": 1,\n  \"scheduleId\": 2,\n  \"journeyDate\": \"2026-12-30\",\n  \"seats\": [\n    \"L9\",\n    \"L10\"\n  ],\n  \"boardingPoint\": \"Benz Circle (22:30)\",\n  \"droppingPoint\": \"Gachibowli (03:45)\",\n  \"seatFare\": 799.0,\n  \"promoCode\": \"PULSE150\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Get Booking by PNR",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/bookings/{{pnr}}"
+          }
+        },
+        {
+          "name": "Get User Booking History",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/bookings/user/{{userId}}"
+          }
+        },
+        {
+          "name": "Cancel Booking & Trigger Refund",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwtToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/bookings/{{pnr}}/cancel"
+          }
+        }
+      ]
+    },
+    {
+      "name": "06. Payment Service (8086)",
+      "item": [
+        {
+          "name": "Process UPI Payment",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Payment 201 Created', () => pm.response.to.have.status(201));",
+                  "pm.collectionVariables.set('txnId', pm.response.json().txnId);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/payments/process",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"bookingId\": 1,\n  \"method\": \"UPI\",\n  \"providerDetail\": \"lokesh@ybl (PhonePe)\",\n  \"amount\": 1448.0\n}"
+            }
+          }
+        },
+        {
+          "name": "Refund Payment",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/payments/{{txnId}}/refund"
+          }
+        }
+      ]
+    },
+    {
+      "name": "07. Notification Service (8087)",
+      "item": [
+        {
+          "name": "List Kafka Notification Logs",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/notifications"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 420" font-family="Inter, Arial, sans-serif">
+  <rect width="920" height="420" fill="#F4F6FA" rx="16"/>
+  <text x="460" y="38" text-anchor="middle" font-size="20" font-weight="800" fill="#0F2147">RoutePulse — Spring Boot Microservices Architecture</text>
+  <rect x="40" y="160" width="160" height="90" rx="12" fill="#DC2626"/>
+  <text x="120" y="198" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">RoutePulse UI</text>
+  <text x="120" y="218" text-anchor="middle" font-size="11" fill="#fee2e2">HTML/Tailwind/JS</text>
+  <text x="120" y="234" text-anchor="middle" font-size="10" fill="#fee2e2">Port 5500</text>
+  <line x1="200" y1="205" x2="255" y2="205" stroke="#0F2147" stroke-width="2.5"/>
+  <rect x="255" y="150" width="150" height="110" rx="12" fill="#0F2147"/>
+  <text x="330" y="192" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">API Gateway</text>
+  <text x="330" y="212" text-anchor="middle" font-size="11" fill="#cbd5e1">Spring Cloud</text>
+  <text x="330" y="228" text-anchor="middle" font-size="11" fill="#34d399">Port 8090</text>
+  <rect x="255" y="65" width="150" height="60" rx="10" fill="#1E40AF"/>
+  <text x="330" y="92" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">Eureka Server</text>
+  <text x="330" y="110" text-anchor="middle" font-size="11" fill="#bfdbfe">Discovery • 8761</text>
+  <line x1="330" y1="125" x2="330" y2="150" stroke="#1E40AF" stroke-width="2" stroke-dasharray="4"/>
+  <g font-size="11" font-weight="700" fill="#0F2147" text-anchor="middle">
+    <rect x="460" y="60" width="175" height="36" rx="8" fill="#fff" stroke="#0F2147"/><text x="547" y="83">AuthService (8081 • JWT)</text>
+    <rect x="460" y="106" width="175" height="36" rx="8" fill="#fff" stroke="#0F2147"/><text x="547" y="129">PassengerService (8082)</text>
+    <rect x="460" y="152" width="175" height="36" rx="8" fill="#fff" stroke="#0F2147"/><text x="547" y="175">BusService (8083)</text>
+    <rect x="460" y="198" width="175" height="36" rx="8" fill="#fff" stroke="#0F2147"/><text x="547" y="221">RouteService (8084)</text>
+    <rect x="460" y="244" width="175" height="36" rx="8" fill="#fff" stroke="#059669" stroke-width="2"/><text x="547" y="267">BookingService (8085)</text>
+    <rect x="460" y="290" width="175" height="36" rx="8" fill="#fff" stroke="#059669" stroke-width="2"/><text x="547" y="313">PaymentService (8086)</text>
+    <rect x="460" y="336" width="175" height="36" rx="8" fill="#fff" stroke="#DC2626" stroke-width="2"/><text x="547" y="359">NotificationService (8087)</text>
+  </g>
+  <line x1="405" y1="205" x2="460" y2="205" stroke="#0F2147" stroke-width="2"/>
+  <rect x="700" y="110" width="175" height="90" rx="12" fill="#059669"/>
+  <text x="787" y="150" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">MySQL 8.0</text>
+  <text x="787" y="170" text-anchor="middle" font-size="11" fill="#d1fae5">routepulse_db</text>
+  <rect x="700" y="245" width="175" height="90" rx="12" fill="#7C3AED"/>
+  <text x="787" y="285" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">Apache Kafka</text>
+  <text x="787" y="305" text-anchor="middle" font-size="11" fill="#ede9fe">topic: booking-events</text>
+  <line x1="635" y1="160" x2="700" y2="155" stroke="#059669" stroke-width="2"/>
+  <line x1="635" y1="270" x2="700" y2="285" stroke="#7C3AED" stroke-width="2"/>
+  <line x1="700" y1="305" x2="635" y2="352" stroke="#DC2626" stroke-width="2" stroke-dasharray="4"/>
+</svg>

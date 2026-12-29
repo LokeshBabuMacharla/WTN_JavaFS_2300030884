@@ -1,0 +1,8 @@
+{
+  "name": "routepulse-frontend",
+  "version": "1.0.0",
+  "description": "RoutePulse Online Bus Ticket Reservation Frontend",
+  "scripts": {
+    "start": "npx serve -l 5500 ."
+  }
+}

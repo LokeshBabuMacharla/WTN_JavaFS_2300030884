@@ -1,0 +1,14 @@
+target/
+*.class
+*.jar
+*.war
+node_modules/
+dist/
+.env
+.vscode/*
+!.vscode/settings.json
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
+*.log
