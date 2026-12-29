@@ -1,0 +1,60 @@
+{
+  "info": {
+    "name": "Student Management Microservices (Gateway 8095)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. List All Students",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8095/api/students"
+      }
+    },
+    {
+      "name": "2. Search Students",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8095/api/students/search?q=Lokesh"
+      }
+    },
+    {
+      "name": "3. Register Student",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://localhost:8095/api/students",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"rollNumber\":\"2300039999\",\"name\":\"Sample Student\",\"email\":\"sample@klu.in\",\"department\":\"CSE\",\"year\":\"3rd Year\",\"cgpa\":8.8}"
+        }
+      }
+    },
+    {
+      "name": "4. List Courses",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8095/api/courses"
+      }
+    },
+    {
+      "name": "5. List Marks",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8095/api/marks"
+      }
+    },
+    {
+      "name": "6. Resilience4J CircuitBreaker Check",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8095/api/marks/resilience-check"
+      }
+    }
+  ]
+}
