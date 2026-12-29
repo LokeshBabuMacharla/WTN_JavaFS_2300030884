@@ -1,71 +1,62 @@
 package com.routepulse.routeservice.controller;
 
-import com.routepulse.routeservice.entity.Route;
-import com.routepulse.routeservice.entity.Schedule;
-import com.routepulse.routeservice.exception.ResourceNotFoundException;
-import com.routepulse.routeservice.repository.RouteRepository;
-import com.routepulse.routeservice.repository.ScheduleRepository;
+import com.routepulse.routeservice.model.RouteEntity;
+import com.routepulse.routeservice.model.Schedule;
+import com.routepulse.routeservice.service.RouteScheduleService;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 
 @RestController
-@RequestMapping("/api")
+@Tag(name = "Route & Schedule Management", description = "Routes CRUD, Schedules CRUD, and Bus Search")
 public class RouteController {
+    private final RouteScheduleService service;
 
-    private final RouteRepository routeRepository;
-    private final ScheduleRepository scheduleRepository;
+    public RouteController(RouteScheduleService service) { this.service = service; }
 
-    public RouteController(RouteRepository routeRepository, ScheduleRepository scheduleRepository) {
-        this.routeRepository = routeRepository;
-        this.scheduleRepository = scheduleRepository;
+    @GetMapping("/api/routes/health")
+    public Map<String, String> health() { return Map.of("service", "route-service", "status", "UP"); }
+
+    @GetMapping("/api/routes")
+    public List<RouteEntity> getRoutes() { return service.getRoutes(); }
+
+    @PostMapping("/api/routes")
+    public ResponseEntity<RouteEntity> createRoute(@Valid @RequestBody RouteEntity r) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(service.createRoute(r));
     }
 
-    @GetMapping("/routes/health")
-    public Map<String, String> health() {
-        return Map.of("service", "route-service", "status", "UP");
+    @DeleteMapping("/api/routes/{id}")
+    public ResponseEntity<Void> deleteRoute(@PathVariable Long id) {
+        service.deleteRoute(id);
+        return ResponseEntity.noContent().build();
     }
 
-    @GetMapping("/routes")
-    public List<Route> listRoutes() {
-        return routeRepository.findAll();
+    @GetMapping("/api/schedules")
+    public List<Schedule> getSchedules() { return service.getSchedules(); }
+
+    @GetMapping("/api/schedules/search")
+    public List<Schedule> search(@RequestParam String source, @RequestParam String destination) {
+        return service.search(source, destination);
     }
 
-    @GetMapping("/routes/search")
-    public Map<String, Object> search(
-            @RequestParam String from,
-            @RequestParam String to,
-            @RequestParam(required = false) String date) {
-        List<Route> routes = routeRepository.findBySourceCityIgnoreCaseAndDestinationCityIgnoreCase(from.trim(), to.trim());
-        List<Schedule> schedules = routes.isEmpty()
-                ? Collections.emptyList()
-                : scheduleRepository.findByRouteIdIn(routes.stream().map(Route::getId).toList());
-        return Map.of(
-                "from", from,
-                "to", to,
-                "date", date == null ? "any" : date,
-                "count", schedules.size(),
-                "schedules", schedules
-        );
+    @PostMapping("/api/schedules")
+    public ResponseEntity<Schedule> createSchedule(@Valid @RequestBody Schedule s) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(service.createSchedule(s));
     }
 
-    @PostMapping("/routes")
-    public ResponseEntity<Route> createRoute(@RequestBody Route route) {
-        return ResponseEntity.status(HttpStatus.CREATED).body(routeRepository.save(route));
+    @PutMapping("/api/schedules/{id}")
+    public Schedule updateSchedule(@PathVariable Long id, @Valid @RequestBody Schedule s) {
+        return service.updateSchedule(id, s);
     }
 
-    @GetMapping("/schedules")
-    public List<Schedule> listSchedules() {
-        return scheduleRepository.findAll();
-    }
-
-    @GetMapping("/schedules/{id}")
-    public Schedule getSchedule(@PathVariable Long id) {
-        return scheduleRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Schedule not found: " + id));
+    @DeleteMapping("/api/schedules/{id}")
+    public ResponseEntity<Void> deleteSchedule(@PathVariable Long id) {
+        service.deleteSchedule(id);
+        return ResponseEntity.noContent().build();
     }
 }

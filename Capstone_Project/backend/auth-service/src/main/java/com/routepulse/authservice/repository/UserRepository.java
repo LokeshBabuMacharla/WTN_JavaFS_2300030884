@@ -1,6 +1,6 @@
 package com.routepulse.authservice.repository;
 
-import com.routepulse.authservice.entity.User;
+import com.routepulse.authservice.model.User;
 import org.springframework.data.jpa.repository.JpaRepository;
 import java.util.Optional;
 

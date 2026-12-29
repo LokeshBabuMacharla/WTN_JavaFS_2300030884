@@ -1,47 +1,40 @@
 package com.routepulse.bookingservice;
 
-import com.routepulse.bookingservice.dto.CreateBookingRequest;
-import com.routepulse.bookingservice.entity.Booking;
+import com.routepulse.bookingservice.kafka.BookingEventProducer;
+import com.routepulse.bookingservice.model.Booking;
 import com.routepulse.bookingservice.repository.BookingRepository;
 import com.routepulse.bookingservice.service.BookingService;
 import org.junit.jupiter.api.Test;
-import org.mockito.Mockito;
-import org.springframework.kafka.core.KafkaTemplate;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
 
-import java.math.BigDecimal;
-import java.time.LocalDate;
-import java.util.Collections;
-import java.util.List;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.*;
 
+@ExtendWith(MockitoExtension.class)
 class BookingServiceTest {
+    @Mock BookingRepository repo;
+    @Mock BookingEventProducer producer;
+    @InjectMocks BookingService service;
 
     @Test
-    @SuppressWarnings("unchecked")
-    void createAndCancelBookingShouldApplyPromoAndGeneratePnr() {
-        BookingRepository repo = Mockito.mock(BookingRepository.class);
-        KafkaTemplate<String, String> kafka = Mockito.mock(KafkaTemplate.class);
-        BookingService service = new BookingService(repo, kafka);
+    void cancelCalculates85PercentRefund() {
+        Booking b = new Booking();
+        b.setPnr("RP123456");
+        b.setTotalAmount(1000.0);
+        b.setPassengerEmail("lokesh@klu.in");
+        b.setStatus("CONFIRMED");
+        when(repo.findByPnr("RP123456")).thenReturn(Optional.of(b));
+        when(repo.save(any(Booking.class))).thenAnswer(i -> i.getArgument(0));
 
-        when(repo.findByScheduleIdAndJourneyDateAndStatus(any(), any(), any())).thenReturn(Collections.emptyList());
-        when(repo.save(any(Booking.class))).thenAnswer(inv -> inv.getArgument(0));
-
-        CreateBookingRequest req = new CreateBookingRequest(
-                1L, 2L, LocalDate.of(2026, 12, 29),
-                List.of("L7", "L8"), "Benz Circle", "Gachibowli",
-                new BigDecimal("799.00"), "PULSE150");
-
-        Booking created = service.createBooking(req);
-        assertTrue(created.getPnr().startsWith("RP"));
-        assertEquals("CONFIRMED", created.getStatus());
-        assertEquals(new BigDecimal("1448.00"), created.getTotalAmount());
-
-        when(repo.findByPnr(created.getPnr())).thenReturn(Optional.of(created));
-        Booking cancelled = service.cancelBooking(created.getPnr());
+        Booking cancelled = service.cancel("RP123456");
         assertEquals("CANCELLED", cancelled.getStatus());
+        assertEquals(850.0, cancelled.getRefundAmount());
+        verify(producer, times(1)).publish(eq("RP123456"), anyString());
     }
 }

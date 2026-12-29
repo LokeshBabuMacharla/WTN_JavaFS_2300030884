@@ -1,6 +1,6 @@
 package com.routepulse.passengerservice.repository;
 
-import com.routepulse.passengerservice.entity.Passenger;
+import com.routepulse.passengerservice.model.Passenger;
 import org.springframework.data.jpa.repository.JpaRepository;
 import java.util.Optional;
 

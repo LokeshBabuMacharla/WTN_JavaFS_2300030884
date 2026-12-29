@@ -1,11 +1,10 @@
 package com.routepulse.bookingservice.repository;
-import com.routepulse.bookingservice.entity.Booking;
+import com.routepulse.bookingservice.model.Booking;
 import org.springframework.data.jpa.repository.JpaRepository;
-import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 public interface BookingRepository extends JpaRepository<Booking, Long> {
     Optional<Booking> findByPnr(String pnr);
-    List<Booking> findByUserIdOrderByCreatedAtDesc(Long userId);
-    List<Booking> findByScheduleIdAndJourneyDateAndStatus(Long scheduleId, LocalDate journeyDate, String status);
+    List<Booking> findByPassengerEmailIgnoreCaseOrderByBookedAtDesc(String email);
+    List<Booking> findByScheduleIdAndTravelDateAndStatus(Long scheduleId, String travelDate, String status);
 }
